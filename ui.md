@@ -35,9 +35,14 @@ data files.
     - An Omniplex recording session (`.pl2` file), OR 
     - A flat binary file (`.bin` or `.dat`) containing the analog channel data streams, interleaved or not, and
       prefiltered or not (`int16` samples).
-- Neural unit soure file:
+- Neural unit source file:
     - A Python pickle file (`.pkl` or `.pickle`) containing the spike times for each neural unit extracted from the 
-      analog channel data via spike sorting applications employed in the Lisberger lab.
+      analog channel data via spike sorting applications employed in the Lisberger lab. Must contain a list of 
+      Python dictionaries, where each dictionary `D` represents one neural unit and must contain the following fields: 
+      'spike_indices__' is an array of spike times in integer clock ticks, and 'sampling_rate__' is the clock rate in Hz.
+      If `D['type__']` == 'PurkinjeCell', then `D` must also contain the field 'cs_spike_indices__'. When loading the source file,
+      **XSort** splits a 'PurkinjeCell' unit at index N into two units: unit 'Ns' is the simple spike train using 'spike_indices__'
+      array, while units 'Nc' is the complex spike train using 'cs_spike_indices__'.
 
 Future versions of **XSort** may support additional source file formats.
 
